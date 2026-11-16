@@ -14,8 +14,8 @@ const heroOffers = [
   { oldPrice: "২,৬৪০", price: "১,৮৮০", label: "৩ পিস কম্বো অফার" },
 ];
 
-const sizes = ["L", "XL", "XXL", "XXXL", "4XL"];
-const colors = ["Black", "Olive", "Beige", "Navy"];
+const sizes = ["XL", "XXL", "XXXL", "4XL"];
+const colors = ["Black", "Olive", "gray"];
 const sizeSurcharge = 100;
 
 type ItemSelection = { size: string; color: string };
@@ -40,7 +40,7 @@ export default function Home() {
   const [division, setDivision] = useState("");
   const [district, setDistrict] = useState("");
   const [upazila, setUpazila] = useState("");
-  const [shipping, setShipping] = useState("inside");
+  const [shipping, setShipping] = useState("");
   const [secondsLeft, setSecondsLeft] = useState(14 * 3600 + 22 * 60 + 45);
   const [sent, setSent] = useState(false);
   const [orderError, setOrderError] = useState("");
@@ -99,7 +99,7 @@ export default function Home() {
   const itemCount = chosen.pieces * quantity;
   const subtotal = chosen.price * quantity;
   const sizeSurcharges = itemSelections.slice(0, itemCount).some(item => item.size === "4XL") ? sizeSurcharge : 0;
-  const delivery = shipping === "inside" ? 70 : 120;
+  const delivery = shipping === "inside" ? 70 : shipping === "outside" ? 120 : 0;
   const total = subtotal + sizeSurcharges + delivery;
   const selectedDivision = bangladeshLocations.find(location => location.name === division);
   const districts = selectedDivision?.districts ?? [];
@@ -194,7 +194,7 @@ async function submitOrder(event: FormEvent<HTMLFormElement>) {
     setDivision("");
     setDistrict("");
     setUpazila("");
-    setShipping("inside");
+    setShipping("");
     setQuantity(1);
     setSelected("single");
     setItemSelections([{ size: "", color: "" }]);
@@ -273,7 +273,7 @@ async function submitOrder(event: FormEvent<HTMLFormElement>) {
           <p>আমরা দিচ্ছি নিজস্ব ফ্যাক্টরিতে তৈরি প্রিমিয়াম কোয়ালিটি পণ্য, যা বাজারের অন্য কোথাও পাবেন না।</p>
           <ul>
             <li>ফ্যাশন ও ফিনিশিংয়ে আমরা আপসহীন। প্রতিটি কার্গো প্যান্ট নিখুঁতভাবে তৈরি।</li>
-            <li>চায়না দুব্বি ফেব্রিক — ১০% স্ট্রেচ, খুব সফট ও আরামদায়ক।</li>
+            <li>চায়না দুব্বি ফেব্রিক — 5% স্ট্রেচ, খুব সফট ও আরামদায়ক।</li>
             <li>বিশেষ কম্বো অফার, যেখানে কম দামে আরও ভালো কিছু পাচ্ছেন।</li>
             <li>কাস্টমার সাপোর্ট ও সহজ রিটার্ন সুবিধা।</li>
           </ul>
@@ -286,8 +286,8 @@ async function submitOrder(event: FormEvent<HTMLFormElement>) {
         <div className="detailsGrid">
           <div className="detailPhoto"><img src="https://res.cloudinary.com/viwdfpoo/image/upload/f_auto,q_auto/details" alt="Cargo pants in multiple colors" /></div>
           <div className="detailCopy"><h3>আরামদায়ক ও স্টাইলিশ কার্গো প্যান্ট</h3><p>একাধিক পকেট, টেকসই কাপড় ও মডার্ন ডিজাইনে তৈরি। দৈনন্দিন ব্যবহার বা আউটডোর অ্যাক্টিভিটির জন্য আদর্শ।</p>
-            <div className="qualityGrid"><div><b>১০০%</b><span>কোয়ালিটিফুল</span></div><div><b>১০০%</b><span>অরিজিনাল চায়না ফেব্রিক্স</span></div><div><b>PREMIUM</b><span>কোয়ালিটির নিশ্চয়তা</span></div></div>
-            <ul className="specs"><li><b>Fabric:</b> Chinese Dughi Fabrics (10% Stretch)</li><li><b>Fly:</b> Zipper</li><li><b>Style:</b> 5 Box Pocket Cargo Style with Snap Button</li></ul>
+            <div className="qualityGrid"><div><b>১০০%</b><span>অরিজিনাল চায়না ফেব্রিক্স</span></div><div><b>PREMIUM</b><span>কোয়ালিটির নিশ্চয়তা</span></div></div>
+            <ul className="specs"><li><b>Fabric:</b> Chinese Dughi Fabrics (5% Stretch)</li><li><b>Fly:</b> Zipper</li><li><b>Style:</b> 5 Box Pocket Cargo Style with Snap Button</li></ul>
             <a className="goldBtn" href="#order">অর্ডার করতে চাই ↗</a>
           </div>
         </div>
@@ -344,8 +344,8 @@ async function submitOrder(event: FormEvent<HTMLFormElement>) {
           </div>
           <aside className="summary">
             <h3>Shipping</h3>
-            <label className={shipping === "inside" ? "shipChoice chosen" : "shipChoice"}><input type="radio" checked={shipping === "inside"} onChange={() => setShipping("inside")} />ঢাকার ভিতরে ডেলিভারি চার্জ: <b>৳ ৭০</b></label>
-            <label className={shipping === "outside" ? "shipChoice chosen" : "shipChoice"}><input type="radio" checked={shipping === "outside"} onChange={() => setShipping("outside")} />ঢাকার বাহিরে ডেলিভারি চার্জ: <b>৳ ১২০</b></label>
+            <label className={shipping === "inside" ? "shipChoice chosen" : "shipChoice"}><input type="radio" name="shipping" value="inside" checked={shipping === "inside"} required onChange={() => setShipping("inside")} />ঢাকার ভিতরে ডেলিভারি চার্জ: <b>৳ ৭০</b></label>
+            <label className={shipping === "outside" ? "shipChoice chosen" : "shipChoice"}><input type="radio" name="shipping" value="outside" checked={shipping === "outside"} required onChange={() => setShipping("outside")} />ঢাকার বাহিরে ডেলিভারি চার্জ: <b>৳ ১২০</b></label>
             <h3 className="summaryTitle">আপনার অর্ডার</h3>
             <div className="summaryLine"><span>{chosen.title} × {quantity}</span><b>৳ {subtotal.toLocaleString("en-BD")}</b></div>
             <div className="summaryItemDetails">
@@ -357,10 +357,10 @@ async function submitOrder(event: FormEvent<HTMLFormElement>) {
             </div>
             {sizeSurcharges > 0 && <div className="summaryLine"><span>4XL সাইজের অতিরিক্ত চার্জ (একবার)</span><b>৳ {sizeSurcharges.toLocaleString("en-BD")}</b></div>}
             <div className="summaryLine"><span>সাবটোটাল</span><b>৳ {(subtotal + sizeSurcharges).toLocaleString("en-BD")}</b></div>
-            <div className="summaryLine"><span>ডেলিভারি চার্জ</span><b>৳ {delivery}</b></div>
-            <div className="summaryTotal"><span>Total</span><b>৳ {total.toLocaleString("en-BD")}</b></div>
+            <div className="summaryLine"><span>ডেলিভারি চার্জ</span><b>{shipping ? `৳ ${delivery}` : "নির্বাচন করুন"}</b></div>
+            <div className="summaryTotal"><span>Total</span><b>{shipping ? `৳ ${total.toLocaleString("en-BD")}` : "ডেলিভারি নির্বাচন করুন"}</b></div>
             <div className="codBox"><b>সম্পূর্ণ ক্যাশ অন ডেলিভারি</b><span>✅ পণ্য হাতে পেয়ে টাকা পরিশোধ করুন</span></div>
-            <button className="goldBtn placeOrder" type="submit" disabled={orderSubmitting}>{orderSubmitting ? "অর্ডার পাঠানো হচ্ছে..." : `অর্ডার করুন · ৳ ${total.toLocaleString("en-BD")}`}</button>
+            <button className="goldBtn placeOrder" type="submit" disabled={orderSubmitting || !shipping}>{orderSubmitting ? "অর্ডার পাঠানো হচ্ছে..." : shipping ? `অর্ডার করুন · ৳ ${total.toLocaleString("en-BD")}` : "ডেলিভারি নির্বাচন করুন"}</button>
             {orderError && <p className="orderError" role="alert">{orderError}</p>}
           </aside>
         </form>
