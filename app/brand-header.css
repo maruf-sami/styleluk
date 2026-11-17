@@ -112,9 +112,7 @@
 }
 
 .heroBg {
-  background:
-    linear-gradient(rgba(17, 12, 9, 0.72), rgba(17, 12, 9, 0.72)),
-    url("") center 42% / cover;
+  background: linear-gradient(rgba(17, 12, 9, 0.72), rgba(17, 12, 9, 0.72));
 }
 
 .heroContent {
@@ -646,13 +644,6 @@ body,
 .hero {
   background-color: var(--ink);
 }
-
-.heroBg {
-  background:
-    linear-gradient(rgba(19, 15, 11, 0.78), rgba(19, 15, 11, 0.78)),
-    url("/5.jpeg") center 42% / cover;
-}
-
 .heroBangla,
 .codNote,
 .heroPrice del,
